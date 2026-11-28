@@ -33,7 +33,7 @@ import { REPO, DOCS, OVERLAY_EXAMPLE, LICENSE, HERMES, tree, blob } from '../sit
         <div>
           <p class="eyebrow"><span class="dot" aria-hidden="true"></span> <span>An opinionated <a href={HERMES}>Hermes Agent</a> distribution&nbsp;· <span class="eyebrow-tail">open source · early access</span></span></p>
           <h1 class="hero-title display">Hermes agents that work your projects, <span class="brass nowrap-block">not just your chats.</span></h1>
-          <p class="hero-kicker">One box per agent. Linear holds the thread. Runs on the Claude, ChatGPT or SuperGrok plan you already pay for, and lets you switch models as the lead changes.</p>
+          <p class="hero-kicker">One box per agent. Linear holds the thread. Runs on the Claude, ChatGPT, SuperGrok or Nous Portal plan you already pay for, and lets you switch models as the lead changes.</p>
           <p class="lede hero-sub">
             Switchroom packages <a href={HERMES}>Hermes Agent</a> by Nous Research for a
             team of specialists. Each one can pick up issues and report back where you
@@ -45,7 +45,7 @@ import { REPO, DOCS, OVERLAY_EXAMPLE, LICENSE, HERMES, tree, blob } from '../sit
             <a class="btn btn-primary" href={REPO}><span aria-hidden="true">★</span> Star on GitHub</a>
             <a class="btn btn-secondary" href="#proofs">See the proofs</a>
           </div>
-          <p class="hero-note">Claude leads today, not forever · ChatGPT, SuperGrok, OpenRouter and local models too</p>
+          <p class="hero-note">Claude leads today, not forever · ChatGPT, SuperGrok and Nous Portal too · coding plans and OpenRouter opt-in</p>
         </div>
         <div class="hero-stage">
           <StorylineHero />
@@ -124,9 +124,11 @@ import { REPO, DOCS, OVERLAY_EXAMPLE, LICENSE, HERMES, tree, blob } from '../sit
               <span class="tag">03 · your plans</span>
               <h3>Runs on your plans</h3>
               <p>
-                Connect Claude, ChatGPT or SuperGrok, pick which one leads, and route chat,
-                coding and quick jobs to any plan you've connected. Swap the lead in one
-                line when a different lab pulls ahead.
+                Connect Claude, ChatGPT, SuperGrok or Nous Portal, pick which one leads, and
+                route chat, coding and quick jobs to any plan you've connected. Swap the lead
+                in one line when a different lab pulls ahead. Coding plans (Kimi Code, GLM
+                Coding Plan, Alibaba Coding Plan) and OpenRouter are one line each to add;
+                OpenRouter bills per token, so it is never a fallback.
               </p>
               <p>
                 <b>Claude means your subscription quota, not API billing.</b> Switchroom
@@ -139,12 +141,14 @@ import { REPO, DOCS, OVERLAY_EXAMPLE, LICENSE, HERMES, tree, blob } from '../sit
                 Research's plugin, included unmodified and labelled experimental by its
                 author) and Claude ACP, which also brings your claude.ai connectors as tools.
                 Connectors are qualified for reads only so far, and every connector call uses
-                extra inference from the same plan. ChatGPT and SuperGrok use Hermes' own
-                <code>openai-codex</code> and <code>xai-oauth</code> logins. All of it is off
+                extra inference from the same plan. ChatGPT, SuperGrok and Nous Portal use
+                Hermes' own <code>openai-codex</code>, <code>xai-oauth</code> and
+                <code>nous</code> logins; a Nous login powers models only, never the Nous Tool
+                Gateway. All of it is off
                 in the bare image; the starter overlay switches a plan on only when that
                 agent's own login is present, and model roles stay <code>planned</code> until
                 a real boot proves them. Switchroom isn't made, endorsed or approved by
-                Anthropic, OpenAI or xAI.
+                Anthropic, OpenAI, xAI or Nous Research.
               </p>
             </div>
             <figure class="proof-shot proof-narrow">
@@ -250,7 +254,7 @@ import { REPO, DOCS, OVERLAY_EXAMPLE, LICENSE, HERMES, tree, blob } from '../sit
           <div class="adds-col">
             <p class="adds-k">Being proven</p>
             <ul>
-              <li><b>Nine starter defaults.</b> The overlay configures them when their credentials are present: working doctrine with smart approvals, one gateway per agent, DirectSDK as the main model with no API-key fallback, Claude ACP with connectors, model roles across your Claude, ChatGPT and SuperGrok plans, Linear, Kokoro voice and transcription, Honcho memory, and Perplexity search.</li>
+              <li><b>Eight starter defaults.</b> The overlay configures them when their credentials are present: working doctrine with smart approvals, one gateway per agent, DirectSDK as the main model with no API-key fallback, Claude ACP with connectors, model roles across your Claude, ChatGPT, SuperGrok and Nous Portal plans, Linear, Kokoro voice and transcription, and Honcho memory. Perplexity search, coding plans and OpenRouter are opt-in recipes.</li>
               <li><b>Not yet proven on a real boot.</b> Each one stays <code>planned</code> in the <a href={blob('contracts/plugins.json')}>contract</a> until a real container start proves it.</li>
               <li><b>The rollout runner.</b> Tested against a fake Docker only, so treat its first real run as a trial.</li>
             </ul>
