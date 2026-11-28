@@ -1,5 +1,5 @@
-// HF-721: the Home page leads with Linear and presents Claude, ChatGPT and
-// SuperGrok as peer plans. Claude is the current lead, not a permanent one,
+// HF-721: the Home page leads with Linear and presents Claude, ChatGPT,
+// SuperGrok and Nous Portal (HF-866) as peer plans. Claude is the current lead, not a permanent one,
 // and Claude runs on subscription quota with no API-key fallback.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -13,16 +13,21 @@ const plans = await read('src/components/PlansCard.astro');
 const base = await read('src/layouts/Base.astro');
 
 assert.match(home, /Hermes agents that work your projects/);
-assert.match(home, /Linear holds the thread\. Runs on the Claude, ChatGPT or SuperGrok plan you already pay for/);
+assert.match(home, /Linear holds the thread\. Runs on the Claude, ChatGPT, SuperGrok or Nous Portal plan you already pay for/);
 assert.match(home, /Claude leads today, not forever/);
 assert.match(home, /<h3>Runs on your plans<\/h3>/);
 assert.match(home, /Claude means your subscription quota, not API billing\./);
 assert.match(home, /no API key and no\s+pay-per-token fallback/);
 assert.doesNotMatch(home, /Claude-first|Tuned for your Claude plan|Tuned for the Claude plan/);
-assert.match(base, /Claude, ChatGPT or SuperGrok plan/);
+assert.match(base, /Claude, ChatGPT, SuperGrok or Nous Portal plan/);
+// HF-866: coding plans and OpenRouter are opt-in; OpenRouter is never a fallback.
+assert.match(home, /Coding plans \(Kimi Code, GLM\s+Coding Plan, Alibaba Coding Plan\) and OpenRouter are one line each to add/);
+assert.match(home, /OpenRouter bills per token, so it is never a fallback/);
+assert.doesNotMatch(home, /Gemini|Copilot/);
+assert.doesNotMatch(home, /Nine starter defaults/);
 
-// Plans card: three plans as peers, the lead marked as temporary.
-for (const plan of ['Claude', 'ChatGPT', 'SuperGrok']) {
+// Plans card: four plans as peers, the lead marked as temporary.
+for (const plan of ['Claude', 'ChatGPT', 'SuperGrok', 'Nous Portal']) {
   assert.match(plans, new RegExp(`<b>${plan}</b>, plan login`), `${plan} missing from PlansCard`);
 }
 assert.match(plans, /leads this week/);
