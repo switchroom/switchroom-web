@@ -28,6 +28,7 @@ try {
       assert.equal(await page.evaluate(() => window.scrollY), top);
       assert.deepEqual(await instrument.boundingBox(), box);
       assert.equal(await button.getAttribute('aria-pressed'), 'true');
+      assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1);
       assert.equal(await page.locator('.readout').innerText(), (await button.getAttribute('data-role')).toUpperCase());
       assert.ok((await page.locator('.story.active').innerText()).includes(issue));
       assert.ok((await page.locator('.ticket:visible').innerText()).includes(issue));
