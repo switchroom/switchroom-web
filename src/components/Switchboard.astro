@@ -1,0 +1,81 @@
+---
+import { examples } from '../examples';
+import Icon from './Icon.astro';
+---
+<section class="hero" aria-label="Switchroom introduction and examples">
+  <div class="wrap hero-inner">
+    <div class="intro">
+      <div class="story active">
+        <p class="label"><span class="light"></span> Open source <span class="sep">/</span> Early access</p>
+        <h1>Your own agent.<br/>Built on <em>Hermes.</em></h1>
+        <p class="lead">You choose the models, skills and chat apps. Switchroom sets up Hermes for long-running work, with an isolated workspace per agent and progress you can follow in Linear.</p>
+        <div class="actions">
+          <a href="#start" class="btn primary">Get started <Icon name="arrow"/></a>
+          <a href="#proofs" class="btn secondary"><Icon name="down"/>See examples</a>
+        </div>
+      </div>
+      {examples.map(ex => (
+        <div class="story" data-story={ex.icon} inert>
+          <p class="label"><span class="light"></span> {ex.role} example <span class="sep">/</span> {ex.issue}</p>
+          <h1><span class="sr-only">Switchroom {ex.role} example. </span>{ex.headline[0]}<br/><em>{ex.headline[1]}</em></h1>
+          <p class="lead">{ex.preview}</p>
+          <div class="actions">
+            <a href="#proofs" class="btn primary">See the thread <Icon name="down"/></a>
+            <button type="button" class="btn secondary reset">Overview</button>
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="instrument">
+      <div class="device" role="group" aria-label="Try a specialist. Press again to return to the overview.">
+        <img fetchpriority="high" src="/brand/switchboard-760.webp" srcset="/brand/switchboard-760.webp 760w, /brand/switchboard-1440.webp 1440w" sizes="(max-width: 760px) 95vw, (max-width: 1440px) 48vw, 700px" width="1440" height="1080" alt="A brass switchboard with red patch cables forming the Switchroom S." />
+        <span class="readout" aria-hidden="true"></span>
+        {examples.map(ex => (
+          <button type="button" class="key" data-key={ex.icon} data-role={ex.role} aria-label={ex.role+' example'} aria-pressed="false" title={ex.role+' example'}><Icon name={ex.icon}/></button>
+        ))}
+      </div>
+      <div class="guide" aria-hidden="true">Try the keys
+        <svg viewBox="0 0 75 39" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 29 Q54 48 68 3m-12 8 12-8 3 13"/></svg>
+      </div>
+      <span class="sr-only" role="status"></span>
+    </div>
+  </div>
+</section>
+<script>
+  const hero = document.querySelector<HTMLElement>('.hero')!;
+  const keys = [...hero.querySelectorAll<HTMLButtonElement>('[data-key]')];
+  const stories = [...hero.querySelectorAll<HTMLElement>('.story')];
+  const selectors = [...document.querySelectorAll<HTMLInputElement>('.choices input')];
+  const status = hero.querySelector<HTMLElement>('[role=status]')!;
+  const readout = hero.querySelector<HTMLElement>('.readout')!;
+
+  // Keep the keys in reach. Only a deliberate link follows the example down the page.
+  function show(name?: string, announce = false) {
+    const key = keys.find(k => k.dataset.key === name);
+    const selected = stories.find(s => s.dataset.story === name) ?? stories[0];
+    for (const story of stories) {
+      story.inert = story !== selected;
+      story.classList.toggle('active', story === selected);
+    }
+    for (const k of keys) k.setAttribute('aria-pressed', String(k === key));
+    readout.textContent = key?.dataset.role ?? '';
+    const choice = selectors.find(input => input.value === name);
+    if (choice) choice.checked = true;
+    if (announce) status.textContent = (key?.dataset.role ?? 'Overview') + '. ' + selected.querySelector('.lead')!.textContent;
+  }
+
+  keys.forEach(key => key.addEventListener('click', () => {
+    show(key.getAttribute('aria-pressed') === 'true' ? undefined : key.dataset.key, true);
+  }));
+  selectors.forEach(input => input.addEventListener('change', () => show(input.value)));
+  function reset() {
+    const key = keys.find(k => k.getAttribute('aria-pressed') === 'true');
+    show(undefined, true);
+    key?.focus({ preventScroll: true });
+  }
+  hero.querySelectorAll('.reset').forEach(button => button.addEventListener('click', reset));
+  hero.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && readout.textContent) reset();
+  });
+  hero.classList.add('playable');
+</script>

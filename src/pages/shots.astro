@@ -51,7 +51,7 @@ import LinearIssue from '../components/LinearIssue.astro';
       .social {
         width:1200px; height:630px; position:relative; overflow:hidden;
         color:#21211f; background:#f8f6ef; display:flex; align-items:center;
-        padding-left:64px; font-size:82px; isolation:isolate;
+        padding-left:64px; font-size:74px; isolation:isolate;
       }
       .social::before {
         content:""; position:absolute; inset:0; z-index:-1;
@@ -65,7 +65,7 @@ import LinearIssue from '../components/LinearIssue.astro';
       .board { width:550px; position:absolute; right:36px; filter:drop-shadow(2px 16px 12px #442b1744) }
       #personal { width:1584px; height:396px; padding-left:430px; font-size:60px }
       #personal .board { width:430px; right:180px }
-      #company { width:1128px; height:191px; padding-left:290px; font-size:32px }
+      #company { width:1128px; height:191px; padding-left:245px; font-size:28px }
       #company .board { width:215px; right:190px }
       #company .lockup { width:155px }
       #company p { margin:.45em 0 0 }
@@ -156,7 +156,7 @@ import LinearIssue from '../components/LinearIssue.astro';
       <div id={id} class="social">
         <div>
           <img class="lockup" src="/brand/logo-horizontal.svg" alt="Switchroom.ai"/>
-          <p>Your own team <br/>of <em>AI agents.</em></p>
+          <p>Your own agent. <br/>Built on <em>Hermes.</em></p>
           <span>OPEN SOURCE  /  SELF-HOSTED</span>
         </div>
         <img class="board" src="/brand/switchboard-1440.webp" alt=""/>

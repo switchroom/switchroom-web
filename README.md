@@ -1,10 +1,10 @@
 # switchroom-web
 
-Landing page for Switchroom: *a team of AI agents you text, each in its own box.* Switchroom is an opinionated distribution of [Hermes Agent](https://github.com/NousResearch/hermes-agent); source lives in [`switchroom/switchroom`](https://github.com/switchroom/switchroom).
+Landing page for Switchroom. *Your own agent. Built on Hermes.* Switchroom is an opinionated distribution of [Hermes Agent](https://github.com/NousResearch/hermes-agent); source lives in [`switchroom/switchroom`](https://github.com/switchroom/switchroom).
 
 ## Stack
 
-[Astro](https://astro.build) static output — inline CSS, self-hosted fonts and two small scripts for the mobile menu and the switchboard keys. `src/examples.ts` supplies the fictional walkthroughs. The capture gallery at `/shots/` uses its own legacy CSS for older screenshots and produces the current social images. See [brand guidelines](docs/BRAND.md).
+[Astro](https://astro.build) static output — inline CSS, self-hosted fonts and small scripts for the mobile menu, linked switchboard keys and a simulated Bot Desktop handoff. `src/examples.ts` supplies the fictional walkthroughs. The capture gallery at `/shots/` uses its own legacy CSS for older screenshots and produces the current social images. See [brand guidelines](docs/BRAND.md).
 
 ```bash
 npm install

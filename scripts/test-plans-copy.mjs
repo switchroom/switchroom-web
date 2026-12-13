@@ -1,4 +1,4 @@
-// HF-721: the Home page leads with Linear and presents Claude, ChatGPT,
+// HF-721: the Home page explains Hermes and Linear and presents Claude, ChatGPT,
 // SuperGrok and Nous Portal (HF-866) as peer plans. Claude is the current lead, not a permanent one,
 // and Claude runs on subscription quota with no API-key fallback.
 import assert from 'node:assert/strict';
@@ -12,13 +12,16 @@ const home = await read('src/pages/index.astro');
 const plans = await read('src/components/PlansCard.astro');
 const base = await read('src/layouts/Base.astro');
 
-assert.match(home, /Hermes agents that work your projects/);
-assert.match(home, /Linear holds the thread\. Runs on the Claude, ChatGPT, SuperGrok or Nous Portal plan you already pay for/);
+const hero = await read('src/components/Switchboard.astro');
+assert.ok(hero.includes('Your own agent.') && hero.includes('Built on <em>Hermes.</em>'));
+assert.match(hero, /isolated workspace per agent and progress you can follow in Linear/);
+assert.match(home, /Claude, ChatGPT, SuperGrok and Nous Portal each use the agent’s own login/);
+assert.match(home, /Follow longer jobs in Linear/);
 assert.match(home, /Claude is the starter default/);
 assert.match(home, /Choose Grok, Claude, ChatGPT or a model from Nous Portal for your main chat/);
 assert.match(home, /primary_plan: grok/);
 assert.ok(home.includes("['Grok','Grok']"), 'Grok belongs in the homepage integration strip');
-assert.match(home, /<h3>Runs on your plans<\/h3>/);
+assert.match(home, /<h3>Pick a model for each job<\/h3>/);
 assert.match(home, /Claude means your subscription quota, not API billing\./);
 assert.match(home, /no API key and no\s+pay-per-token fallback/);
 assert.doesNotMatch(home, /Claude-first|Tuned for your Claude plan|Tuned for the Claude plan/);
