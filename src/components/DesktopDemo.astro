@@ -1,0 +1,77 @@
+---
+import { blob } from '../site';
+import Icon from './Icon.astro';
+const steps = [
+  ['Sign-in needed', 'Your analyst opened the sales report in a new tab. It needs you to sign in.', 'Take over'],
+  ['You have control', 'Imagine you’ve signed in. The report is open and you can pass this tab back to your analyst.', 'Hand back'],
+  ['Your analyst has the tab', 'Mobile checkout completion rose nine percentage points. Desktop held steady at 84%.', 'Replay'],
+];
+---
+<section id="desktop" class="wrap section desktop" aria-labelledby="desktop-title">
+  <div>
+    <p class="label">03 / Bot Desktop</p>
+    <h2 id="desktop-title">Take the browser <em>for a moment.</em></h2>
+    <p>Your agent can follow links into new tabs in Camoufox, a Firefox-based browser on its own desktop. If a site asks you to sign in, take over, then hand back the tab you want it to use.</p>
+    <p>While you have control, Switchroom blocks new Camoufox calls and browser vault writes. A call already in progress can finish. Other work can continue.</p>
+    <a class="textlink" href={blob('docs/camoufox.md')+'#the-plugins'}>Mount and enable both plugins <Icon name="external"/></a>
+  </div>
+  <div class="monitor">
+    <div class="bezel"><Icon name="chart"/> OPS-08 <span>Browser simulation</span></div>
+    <div class="window">
+      <div class="tabs"><span>Sales report</span>Mobile checkout</div>
+      <div class="bars">
+        <div>Before <i></i>62%</div>
+        <div>After <i></i>71%</div>
+      </div>
+      <div class="phases" aria-live="polite" aria-atomic="true">
+        {steps.map(([title, description, action], i) => (
+          <div class:list={['phase', {current: i === 0}]} data-action={action}>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </div>
+        ))}
+      </div>
+      <button class="btn primary" hidden>{steps[0][2]}</button>
+    </div>
+  </div>
+</section>
+<script>
+  const monitor = document.querySelector<HTMLElement>('.monitor')!;
+  const button = monitor.querySelector('button')!;
+  const phases = [...monitor.querySelectorAll<HTMLElement>('.phase')];
+  let index = 0;
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    phases[index].classList.remove('current');
+    index = (index + 1) % phases.length;
+    phases[index].classList.add('current');
+    button.textContent = phases[index].dataset.action!;
+    monitor.classList.toggle('open', index > 0);
+  });
+</script>
+<style>
+  .desktop { border-bottom:1px solid var(--rule) }
+  p + p { margin-top:16px }
+  .monitor { padding:0 clamp(12px,1.6vw,26px) clamp(12px,1.6vw,26px); border-radius:22px; background:#292a25; box-shadow:inset 0 2px #464740,0 6px #191a17,0 14px 28px #302c231f }
+  .bezel,.tabs { display:flex; align-items:center; gap:10px; font:12px var(--mono) }
+  .bezel { padding:18px 4px; color:#efbd64 }
+  .bezel span { margin-left:auto; color:#faf6ea }
+  .window { border-radius:10px; background:#fffef9; text-align:center; overflow:hidden; padding-bottom:30px }
+  .tabs { background:#e9e5da; padding:10px 0 0 12px; gap:20px; color:#5c5a53 }
+  .tabs span { padding:11px 16px; border-radius:7px 7px 0 0; background:#fffef9; color:var(--ink) }
+  .bars { margin:34px auto 25px; width:78%; max-width:380px; font:13px var(--mono) }
+  .bars div { display:grid; grid-template-columns:7ch 1fr 3ch; align-items:center; gap:12px; text-align:left; margin-top:12px }
+  i { display:block; border-radius:3px; height:22px; width:62%; background:#c6b898 }
+  .bars div + div i { background:#35604c; width:71% }
+  .monitor:not(.open) .bars { visibility:hidden }
+  .monitor:not(.open) .window { position:relative }
+  .monitor:not(.open) .window::before { content:''; position:absolute; top:93px; left:calc(50% - 18px); width:36px; height:26px; border-radius:5px; background:#b78436 }
+  .monitor:not(.open) .window::after { content:''; position:absolute; top:75px; left:calc(50% - 12px); width:14px; height:20px; border-radius:16px 16px 0 0; border:5px solid #39382f }
+  .phases { display:grid; padding:0 18px }
+  .phase { grid-area:1/1; visibility:hidden }
+  .phase.current { visibility:visible }
+  .phase p { max-width:38ch; margin:10px auto 0; font-size:16px }
+  .btn { margin-top:22px; min-width:150px; min-height:46px }
+  .btn[hidden] { display:none }
+  @media (max-width:480px) { .tabs,.bezel { font-size:11px } .tabs { gap:10px } }
+</style>

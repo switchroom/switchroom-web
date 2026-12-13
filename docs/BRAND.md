@@ -96,6 +96,8 @@ The switchboard illustration extends the brass plate and red cord into a physica
 - Use [the full-size illustration](../public/brand/switchboard-1440.webp) for social graphics and the [small illustration](../public/brand/switchboard-760.webp) for narrow screens. The three keys on the website are interactive HTML controls positioned over the image.
 - Use warm paper `#f8f6ef` behind the instrument, charcoal `#21211f` for text, and brass for diagram details. Green indicates an active lamp. Use red for the patch cords.
 - Set headlines in Fraunces with a short italic phrase for emphasis, body copy in DM Sans and technical labels in monospace. Keep the original outlined lockups intact.
+- Lead with one customisable Hermes agent. Show how Switchroom adds isolation and a way to follow long-running work in Linear. See the [ProductOS copy kit](https://github.com/switchroom/switchroom/blob/main/reference/copy-kit.md) for the evidence and prerequisites.
+- Use the same three keys on the instrument and beside the example. Keep the instrument in reach while people play. Only an explicit link takes them to the full thread. Amber marks a selected key.
 - For examples, show a request, a checkpoint, a follow-up and the result on the same issue. Label synthetic examples as illustrations.
 - Social exports include the share card (1200×630), personal banner (1584×396) and company cover (1128×191). Their source is the capture gallery in `src/pages/shots.astro`.
 

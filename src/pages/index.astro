@@ -4,7 +4,8 @@ import Header from '../components/Header.astro';
 import Icon from '../components/Icon.astro';
 import Mark from '../components/Mark.astro';
 import Examples from '../components/Examples.astro';
-import { examples } from '../examples';
+import Switchboard from '../components/Switchboard.astro';
+import DesktopDemo from '../components/DesktopDemo.astro';
 import { REPO, DOCS, OVERLAY_EXAMPLE, LICENSE, HERMES, blob } from '../site';
 
 const services = [
@@ -15,30 +16,7 @@ const services = [
 <Base>
   <Header />
   <main id="main">
-    <section class="hero">
-      <div class="wrap hero-inner">
-        <div class="intro">
-          <p class="label"><span class="light"></span> Open source <span class="sep">/</span> Early access</p>
-          <h1>Your own team<br/>of <em>AI agents.</em></h1>
-          <p class="lead">Run specialised Hermes agents on your own hardware. Talk to them in Slack or Telegram and track their work in Linear.</p>
-          <div class="actions">
-            <a href="#start" class="btn primary">Get started <Icon name="arrow"/></a>
-            <a href="#proofs" class="btn secondary"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.6"/><path d="M10 8.5 15.5 12 10 15.5Z" stroke-linejoin="round" fill="currentColor"/></svg>See examples</a>
-          </div>
-        </div>
-        <div class="instrument">
-          <div class="device">
-            <img fetchpriority="high" src="/brand/switchboard-760.webp" srcset="/brand/switchboard-760.webp 760w, /brand/switchboard-1440.webp 1440w" sizes="(max-width: 760px) 95vw, (max-width: 1440px) 48vw, 700px" width="1440" height="1080" alt="A brass switchboard with red patch cables forming the Switchroom S." />
-            {examples.map(ex => (
-              <a class="key" href="#proofs" data-key={ex.icon} aria-label={ex.role+' example'} title={ex.role+' example'}><Icon name={ex.icon}/></a>
-            ))}
-          </div>
-          <div class="guide" aria-hidden="true">Try the keys
-            <svg viewBox="0 0 75 39" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 29 Q54 48 68 3m-12 8 12-8 3 13"/></svg>
-          </div>
-        </div>
-      </div>
-    </section>
+    <Switchboard/>
     <div class="connections">
       <div class="wrap">
         <p class="label">Works with</p>
@@ -49,8 +27,8 @@ const services = [
     <section class="how" id="how">
       <div class="wrap section">
         <p class="label">02 / How it works</p>
-        <h2>Hermes agents that work your projects.</h2>
-        <p class="summary">Switchroom packages <a href={HERMES}>Hermes Agent</a> by Nous Research for a team of specialists. One container per agent. Linear holds the thread. Runs on the Claude, ChatGPT, SuperGrok or Nous Portal plan you already pay for.</p>
+        <h2>What does Switchroom add?</h2>
+        <p class="summary"><a href={HERMES}>Hermes Agent</a> by Nous Research gives you the freedom to customise your agent, choose models and chat in Slack, Telegram or Hermes Desktop. Switchroom is an opinionated, self-hosted distribution that brings the pieces together for work that can take hours or days.</p>
         <div class="features">
           <article>
             <svg viewBox="0 0 240 110" aria-hidden="true">
@@ -61,8 +39,8 @@ const services = [
                 <path d="M8 83h22m4 0h4m4 0h4"/><circle cx="53" cy="83" r="2" fill="#99d5a1"/>
               </g>)}
             </svg>
-            <h3>Give each agent a job</h3>
-            <p>Each specialist has its own gateway, network, files, memory and credentials. Upgrade your developer while your writer keeps working.</p>
+            <h3>Separate each agent’s access</h3>
+            <p>Each agent gets its own container, gateway, network and workspace. Optionally use <a href={OVERLAY_EXAMPLE + "#secrets"}>1Password Connect</a> with a separate token per agent so your writer can use its own accounts without borrowing your developer’s login.</p>
           </article>
           <article>
             <svg viewBox="0 0 240 110" aria-hidden="true">
@@ -70,22 +48,23 @@ const services = [
               {[30,80].map(y=><g transform={'translate(4,'+(y-18)+')'}><rect width="44" height="36" rx="9" fill="#343530"/><path d="M10 14h24M10 22h14"/></g>)}
               <rect x="148" y="14" width="78" height="82" rx="6" fill="#343530"/><path d="M162 30h35m-35 12h49m-49 12h42m-42 12h26"/><path d="m198 77 5 5 11-12" stroke="#efbd64" stroke-width="3"/>
             </svg>
-            <h3>Keep one thread</h3>
-            <p>Each Linear issue has one owning agent. Checkpoints appear as comments, so you can follow up from another chat without repeating the brief.</p>
+            <h3>Follow longer jobs in Linear</h3>
+            <p>With <a href={blob('docs/linear-setup.md')}>Linear connected</a>, each issue has an owner. Hermes runs the task and posts checkpoints to the issue. See what changed, what’s blocked and what comes next without reading every chat.</p>
           </article>
           <article>
             <svg viewBox="0 0 240 110" aria-hidden="true">
               {[0,1,2,3].map(i=><g transform={'translate('+(19+i*60)+',0)'}><path d="M0 15v80M-9 25h-6m6 15h-6m6 15h-6m6 15h-6m6 15h-6"/><rect x="-12" y={[54,20,42,64][i]} width="24" height="24" rx="4" fill="#343530"/><path d={'M-10 '+[66,32,54,76][i]+'h20'} stroke="#efbd64" stroke-width="3"/></g>)}
             </svg>
-            <h3>Runs on your plans</h3>
-            <p>Choose Grok, Claude, ChatGPT or a model from Nous Portal for your main chat. Coding and quick jobs can each use a different plan.</p>
+            <h3>Pick a model for each job</h3>
+            <p>Choose Grok, Claude, ChatGPT or a model from Nous Portal for your main chat. Set a different <a href={blob('docs/choose-your-plans.md')}>plan for coding</a> or quick jobs. Each agent signs in separately.</p>
           </article>
         </div>
       </div>
     </section>
 
+    <DesktopDemo/>
     <section id="next" class="wrap section status">
-      <div><p class="label">03 / Project status</p><h2>What’s ready?</h2>
+      <div><p class="label">04 / Project status</p><h2>What’s ready?</h2>
         <p>Switchroom is open source and in early access. Some integrations still need testing in real containers.</p>
         <a class="textlink" href={blob('contracts/plugins.json')}>Check the latest status <Icon name="external"/></a>
       </div>
@@ -93,6 +72,10 @@ const services = [
         <details open><summary>What can I run today?</summary>
           <p>The <a href={OVERLAY_EXAMPLE}>starter overlay</a> includes per-agent gateways, Honcho memory, voice and a shared skill pack. You can also configure <a href={blob('docs/volume-backup.md')}>encrypted backups</a> and <a href={blob('docs/monitors.md')}>host monitors</a>.</p>
           <p>The bare image starts with plugins off. Your private configuration controls what each agent loads. Pin the image by digest and keep credentials in your vault.</p>
+        </details>
+        <details><summary>What do I need for the browser and 1Password?</summary>
+          <p>The image includes Camoufox, a Firefox-based browser, and Chromium. The <a href={blob('docs/camoufox.md')}>Bot Desktop plugins</a> must be mounted and enabled in your overlay. The browsers keep separate logins and some sites need Chromium.</p>
+          <p><a href={OVERLAY_EXAMPLE + '#secrets'}>1Password Connect</a> is optional. Configure a token for each agent and restrict its vault access. You can also use a private environment file per agent. Both integrations still need full starter validation.</p>
         </details>
         <details><summary>How do I connect Linear?</summary>
           <p>Install a Linear OAuth app for each agent to start work from chat. Assigning or mentioning an agent directly in Linear also requires a webhook receiver and public HTTPS endpoint.</p>
@@ -113,7 +96,7 @@ const services = [
     </section>
     <section id="start" class="start">
       <div class="wrap section">
-        <p class="label">04 / Early access</p>
+        <p class="label">05 / Early access</p>
         <h2>Start with one agent.</h2>
         <p>You’ll need Linux, Docker, a private configuration repository and a model login. Setup is manual. Use the sample configuration to define your first specialist, then connect your chat app.</p>
         <div class="actions">

@@ -6,19 +6,19 @@ import Icon from './Icon.astro';
 <section id="proofs" class="wrap section examples" aria-labelledby="demo-title">
   <div>
     <p class="label">01 / Examples</p>
-    <h2 id="demo-title">One issue, <em>start to finish.</em></h2>
-    <p>Pick a specialist. Start in chat, change the brief and see how the work stays together in Linear.</p>
+    <h2 id="demo-title">One launch. <em>Three jobs.</em></h2>
+    <p>Start with one agent. Add a specialist when a job needs different access. Try the keys to follow three Linear issues from a checkout fix to the first week’s results.</p>
     <fieldset class="choices">
       <legend class="sr-only">Example by specialist</legend>
       {examples.map((ex,i) => (
         <label>
           <input type="radio" name="specialist" value={ex.icon} checked={i===0} class="sr-only"/>
-          <Icon name={ex.icon}/>{ex.role}<Icon name="arrow"/>
+          <Icon name={ex.icon}/>{ex.role}
         </label>
       ))}
     </fieldset>
   </div>
-  <div class="scene" aria-live="polite" aria-atomic="true">
+  <div class="scene">
     {examples.map(ex => (
       <article class:list={['ticket',ex.icon]}>
         <div class="ticket-top"><Mark name="Linear"/> Linear <span>/</span> {ex.issue}</div>
@@ -27,17 +27,9 @@ import Icon from './Icon.astro';
         <div class="entry agent"><Icon name={ex.icon}/><div><b>{ex.role}</b><p>{ex.update}</p></div></div>
         <div class="entry"><Mark name={ex.app==='Slack'?'Telegram':'Slack'}/><div><b>You via {ex.app==='Slack'?'Telegram':'Slack'}</b><p>{ex.followup}</p></div></div>
         <div class="entry agent"><Icon name={ex.icon}/><div><b>{ex.role}</b><p>{ex.result}</p></div></div>
+        {ex.icon === 'chart' && <a class="textlink" href="#desktop">Try the browser handoff <Icon name="down"/></a>}
       </article>
     ))}
     <small>Illustrative workflow · Fictional data</small>
   </div>
 </section>
-<script>
-  // The physical keys are shortcuts to the native radio group.
-  for (const key of document.querySelectorAll<HTMLAnchorElement>('[data-key]')) {
-    key.addEventListener('click', () => {
-      const option = document.querySelector<HTMLInputElement>(`input[value="${key.dataset.key}"]`);
-      if (option) option.checked = true;
-    });
-  }
-</script>
