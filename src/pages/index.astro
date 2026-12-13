@@ -9,7 +9,7 @@ import { REPO, DOCS, OVERLAY_EXAMPLE, LICENSE, HERMES, blob } from '../site';
 
 const services = [
   ['Slack','Slack'], ['Telegram','Telegram'], ['Linear','Linear'],
-  ['Claude','Claude'], ['Openai','ChatGPT'], ['Docker','Docker']
+  ['Claude','Claude'], ['Openai','ChatGPT'], ['Grok','Grok']
 ] as const;
 ---
 <Base>
@@ -78,7 +78,7 @@ const services = [
               {[0,1,2,3].map(i=><g transform={'translate('+(19+i*60)+',0)'}><path d="M0 15v80M-9 25h-6m6 15h-6m6 15h-6m6 15h-6m6 15h-6"/><rect x="-12" y={[54,20,42,64][i]} width="24" height="24" rx="4" fill="#343530"/><path d={'M-10 '+[66,32,54,76][i]+'h20'} stroke="#efbd64" stroke-width="3"/></g>)}
             </svg>
             <h3>Runs on your plans</h3>
-            <p>Choose a different model for coding, chat or quick jobs. Claude leads today, not forever. Switch the main model with one line in your config.</p>
+            <p>Choose Grok, Claude, ChatGPT or a model from Nous Portal for your main chat. Coding and quick jobs can each use a different plan.</p>
           </article>
         </div>
       </div>
@@ -97,6 +97,9 @@ const services = [
         <details><summary>How do I connect Linear?</summary>
           <p>Install a Linear OAuth app for each agent to start work from chat. Assigning or mentioning an agent directly in Linear also requires a webhook receiver and public HTTPS endpoint.</p>
           <p>The plugin is published. End-to-end validation is still in progress. <a href={blob('docs/linear-setup.md')}>Read the setup guide</a>.</p>
+        </details>
+        <details><summary>Can I use Grok as my main model?</summary>
+          <p>Yes. Sign in to SuperGrok for that agent, then set <code>primary_plan: grok</code> in its YAML file. Claude is the starter default. Changing the main model leaves your other roles alone. <a href={blob('docs/choose-your-plans.md') + '#switch-the-lead-plan'}>See the configuration</a>.</p>
         </details>
         <details><summary>Which plans can I use?</summary>
           <p>Claude, ChatGPT, SuperGrok and Nous Portal each use the agent’s own login. Nous Portal powers models only. The starter configuration keeps a plan off until its login is in place. Model routing is still being validated.</p>
