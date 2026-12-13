@@ -34,10 +34,10 @@ try {
       assert.ok((await page.locator('.ticket:visible').innerText()).includes(issue));
     }
     await page.keyboard.press('Escape');
-    assert.ok(await page.locator('h1').isVisible());
+    assert.ok(await page.locator('.story:not([data-story]) h1').isVisible());
     await page.locator('[data-key=chart]').press('Enter');
     await page.locator('[data-key=chart]').press('Space');
-    assert.ok(await page.locator('h1').isVisible());
+    assert.ok(await page.locator('.story:not([data-story]) h1').isVisible());
     await page.locator('[data-key=code]').click();
     await page.locator('.story.active a.primary').click();
     assert.equal(new URL(page.url()).hash, '#proofs');
@@ -48,7 +48,7 @@ try {
     await page.locator('.ticket a[href="#desktop"]').click();
     assert.equal(new URL(page.url()).hash, '#desktop');
     await page.locator('.story.active .reset').click();
-    assert.ok(await page.locator('h1').isVisible());
+    assert.ok(await page.locator('.story:not([data-story]) h1').isVisible());
     const handoff = page.locator('.monitor button');
     for (const action of ['Take over', 'Hand back', 'Replay']) {
       assert.equal(await handoff.innerText(), action);

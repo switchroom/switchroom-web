@@ -17,7 +17,7 @@ import Icon from './Icon.astro';
       {examples.map(ex => (
         <div class="story" data-story={ex.icon} inert>
           <p class="label"><span class="light"></span> {ex.role} example <span class="sep">/</span> {ex.issue}</p>
-          <h2 aria-level="1"><span class="sr-only">Switchroom {ex.role} example. </span>{ex.headline[0]}<br/><em>{ex.headline[1]}</em></h2>
+          <h1><span class="sr-only">Switchroom {ex.role} example. </span>{ex.headline[0]}<br/><em>{ex.headline[1]}</em></h1>
           <p class="lead">{ex.preview}</p>
           <div class="actions">
             <a href="#proofs" class="btn primary">See the thread <Icon name="down"/></a>
