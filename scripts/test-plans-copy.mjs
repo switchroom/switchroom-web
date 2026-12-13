@@ -14,7 +14,10 @@ const base = await read('src/layouts/Base.astro');
 
 assert.match(home, /Hermes agents that work your projects/);
 assert.match(home, /Linear holds the thread\. Runs on the Claude, ChatGPT, SuperGrok or Nous Portal plan you already pay for/);
-assert.match(home, /Claude leads today, not forever/);
+assert.match(home, /Claude is the starter default/);
+assert.match(home, /Choose Grok, Claude, ChatGPT or a model from Nous Portal for your main chat/);
+assert.match(home, /primary_plan: grok/);
+assert.ok(home.includes("['Grok','Grok']"), 'Grok belongs in the homepage integration strip');
 assert.match(home, /<h3>Runs on your plans<\/h3>/);
 assert.match(home, /Claude means your subscription quota, not API billing\./);
 assert.match(home, /no API key and no\s+pay-per-token fallback/);
