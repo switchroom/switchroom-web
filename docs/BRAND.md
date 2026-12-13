@@ -88,3 +88,19 @@ Keep **¼ of the icon height** clear on all sides of any mark or lockup.
 | [`switchroom-brand-pack.zip`](../public/brand/switchroom-brand-pack.zip) | ZIP | the full pack — all SVGs, all PNGs, favicon.ico, source BRAND.md |
 
 Assets are also served at `https://switchroom.ai/brand/<file>`.
+
+## Website and social artwork
+
+The switchboard illustration extends the brass plate and red cord into a physical instrument. Use it as a metaphor for routing work to specialists. Switchroom is software. Keep the instrument separate from the official logo and preserve the aspect ratio and transparent background.
+
+- Use [the full-size illustration](../public/brand/switchboard-1440.webp) for social graphics and the [small illustration](../public/brand/switchboard-760.webp) for narrow screens. The three keys on the website are interactive HTML controls positioned over the image.
+- Use warm paper `#f8f6ef` behind the instrument, charcoal `#21211f` for text, and brass for diagram details. Green indicates an active lamp. Use red for the patch cords.
+- Set headlines in Fraunces with a short italic phrase for emphasis, body copy in DM Sans and technical labels in monospace. Keep the original outlined lockups intact.
+- For examples, show a request, a checkpoint, a follow-up and the result on the same issue. Label synthetic examples as illustrations.
+- Social exports include the share card (1200×630), personal banner (1584×396) and company cover (1128×191). Their source is the capture gallery in `src/pages/shots.astro`.
+
+After building the site, run `scripts/capture.mjs` per its usage notes. From the repository root, refresh the kit with the current artwork and this guide.
+
+```sh
+zip -j public/brand/switchroom-brand-pack.zip docs/BRAND.md public/brand/*.png public/brand/*.svg public/brand/*.webp public/assets/favicon.ico
+```

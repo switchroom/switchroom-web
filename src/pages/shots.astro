@@ -4,6 +4,8 @@
 // DPR to produce the final shot assets (and regenerates the OG image).
 import '../styles/global.css';
 import fraunces from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
+import roman from '@fontsource-variable/fraunces/files/fraunces-latin-standard-normal.woff2?url';
+import italic from '@fontsource-variable/fraunces/files/fraunces-latin-standard-italic.woff2?url';
 import HeroPhone from '../components/HeroPhone.astro';
 import FleetList from '../components/FleetList.astro';
 import MarkoChat from '../components/MarkoChat.astro';
@@ -40,71 +42,34 @@ import LinearIssue from '../components/LinearIssue.astro';
       .leash-wrap .leash-step::before { display: none; }
       h2 { color: #8a8f98; font-size: 13px; font-family: monospace; margin: 0; }
 
-      /* OG canvas — 1200x630, mirrors the hero composition */
-      .og {
-        width: 1200px;
-        height: 630px;
-        position: relative;
-        overflow: hidden;
-        background:
-          radial-gradient(700px 420px at 88% -8%, rgba(232, 182, 87, 0.10), rgba(232, 182, 87, 0) 60%),
-          radial-gradient(650px 420px at -6% 105%, rgba(200, 48, 44, 0.08), rgba(200, 48, 44, 0) 60%),
-          #0e1013;
-        display: flex;
-        align-items: center;
+    </style>
+    <style is:inline set:html={`
+      @font-face{font-family:Display;font-weight:100 900;src:url(${roman}) format("woff2")}
+      @font-face{font-family:Display;font-style:italic;font-weight:100 900;src:url(${italic}) format("woff2")}
+    `}></style>
+    <style>
+      .social {
+        width:1200px; height:630px; position:relative; overflow:hidden;
+        color:#21211f; background:#f8f6ef; display:flex; align-items:center;
+        padding-left:64px; font-size:82px; isolation:isolate;
       }
-      .og::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background-image:
-          linear-gradient(#191d23 1px, transparent 1px),  /* GRADIENT-GUARD-ALLOW: hard 1px grid line */
-          linear-gradient(90deg, #191d23 1px, transparent 1px);  /* GRADIENT-GUARD-ALLOW: hard 1px grid line */
-        background-size: 56px 56px;
-        opacity: 0.35;
-        mask-image: radial-gradient(ellipse 80% 70% at 45% 40%, #000 40%, transparent 85%);  /* GRADIENT-GUARD-ALLOW: alpha mask, no colour band */
+      .social::before {
+        content:""; position:absolute; inset:0; z-index:-1;
+        background:radial-gradient(#968c7970 .85px,rgba(150,140,121,0) 1px) 0 0/16px 16px;
+        mask-image:linear-gradient(90deg,rgba(0,0,0,0) 42%,black 83%);
       }
-      .og-left {
-        position: relative;
-        z-index: 1;
-        padding: 0 48px 0 72px;
-        flex: 1;
-        min-width: 0;
-      }
-      .og-brand {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        color: #f5f1e8;
-        font-weight: 650;
-        letter-spacing: 0.22em;
-        font-size: 22px;
-        margin-bottom: 44px;
-      }
-      .og-brand img { width: 44px; height: 44px; border-radius: 10px; }
-      .og-title {
-        font-family: 'Fraunces', Georgia, serif;
-        font-weight: 550;
-        font-size: 52px;
-        line-height: 1.08;
-        color: #f5f1e8;
-        letter-spacing: -0.015em;
-        margin: 0 0 26px;
-      }
-      .og-title .brass { color: #e8b657; }
-      .og-sub { font-size: 25px; color: #b8bcc3; line-height: 1.35; margin: 0 0 40px; }
-      .og-sub .leash { color: #e85550; }
-      .og-note { font-family: ui-monospace, Menlo, monospace; font-size: 15px; color: #8a8f98; white-space: nowrap; margin: 0; }
-      .og-right {
-        position: relative;
-        z-index: 1;
-        flex: none;
-        width: 420px;
-        margin-right: 56px;
-      }
-      .og-right .tg { font-size: 15px; }
-      .og-right .tg-card { border-radius: 18px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5); }
-      .og-right .tg-ava { width: 40px; height: 40px; font-size: 16px; }
+      .social p { font:480 1em/1.04 Display,serif; font-variation-settings:"opsz" 40; letter-spacing:-.046em; margin:.68em 0; color:inherit }
+      .social em { font-weight:420 }
+      .social span { font:500 .22em monospace; letter-spacing:.09em }
+      .lockup { width:3em }
+      .board { width:550px; position:absolute; right:36px; filter:drop-shadow(2px 16px 12px #442b1744) }
+      #personal { width:1584px; height:396px; padding-left:430px; font-size:60px }
+      #personal .board { width:430px; right:180px }
+      #company { width:1128px; height:191px; padding-left:290px; font-size:32px }
+      #company .board { width:215px; right:190px }
+      #company .lockup { width:155px }
+      #company p { margin:.45em 0 0 }
+      #company br, #company span { display:none }
     </style>
   </head>
   <body>
@@ -187,20 +152,15 @@ import LinearIssue from '../components/LinearIssue.astro';
     <h2>shot-19 linear issue</h2>
     <div id="shot-19" class="w420"><LinearIssue /></div>
 
-    <h2>og canvas 1200x630</h2>
-    <div id="og-canvas" class="og">
-      <div class="og-left">
-        <div class="og-brand">
-          <img src="/assets/switchroom-mark-64.png" alt="" width="44" height="44" />
-          SWITCHROOM
+    {['og-canvas', 'personal', 'company'].map(id => (
+      <div id={id} class="social">
+        <div>
+          <img class="lockup" src="/brand/logo-horizontal.svg" alt="Switchroom.ai"/>
+          <p>Your own team <br/>of <em>AI agents.</em></p>
+          <span>OPEN SOURCE  /  SELF-HOSTED</span>
         </div>
-        <p class="og-title">Hermes agents that work your projects,<br /><span class="brass">not just your chats.</span></p>
-        <p class="og-sub">An opinionated Hermes Agent distribution.</p>
-        <p class="og-note">one box per agent · Linear holds the thread · Claude-first</p>
+        <img class="board" src="/brand/switchboard-1440.webp" alt=""/>
       </div>
-      <div class="og-right">
-        <LinearIssue />
-      </div>
-    </div>
+    ))}
   </body>
 </html>
