@@ -1,4 +1,5 @@
 ---
+import { brandKit } from '../brand';
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Icon from '../components/Icon.astro';
@@ -120,7 +121,7 @@ export HERMES_FLEET_IMAGE="$IMG@sha256:&lt;digest&gt;"</code></pre>
       <nav class="footer-links" aria-label="Footer">
         <a href={REPO}>GitHub</a>
         <a href={HERMES}>Hermes Agent</a>
-        <a href="/brand/switchroom-brand-pack.zip" download>Brand kit</a>
+        <a href={brandKit} download>Brand kit</a>
         <a href="/privacy/">Privacy Policy</a>
         <a href="/terms/">Terms of Use</a>
         <a href={LICENSE}>MIT License</a>
