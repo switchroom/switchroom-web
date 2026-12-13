@@ -1,349 +1,145 @@
 ---
 import Base from '../layouts/Base.astro';
-import StorylineHero from '../components/StorylineHero.astro';
-import ArchDiagram from '../components/ArchDiagram.astro';
-import LinearIssue from '../components/LinearIssue.astro';
-import BoxesTerm from '../components/BoxesTerm.astro';
-import VaultTerm from '../components/VaultTerm.astro';
-import PlansCard from '../components/PlansCard.astro';
-import { REPO, DOCS, OVERLAY_EXAMPLE, LICENSE, HERMES, tree, blob } from '../site';
+import Header from '../components/Header.astro';
+import Icon from '../components/Icon.astro';
+import Mark from '../components/Mark.astro';
+import Examples from '../components/Examples.astro';
+import { examples } from '../examples';
+import { REPO, DOCS, OVERLAY_EXAMPLE, LICENSE, HERMES, blob } from '../site';
+
+const services = [
+  ['Slack','Slack'], ['Telegram','Telegram'], ['Linear','Linear'],
+  ['Claude','Claude'], ['Openai','ChatGPT'], ['Docker','Docker']
+] as const;
 ---
-
 <Base>
-  <header class="nav">
-    <div class="container nav-row">
-      <a class="brand" href="/">
-        <img src="/assets/switchroom-mark-64.png" alt="" width="30" height="30" />
-        Switchroom
-      </a>
-      <nav class="nav-links" aria-label="Site">
-        <a class="anchor" href="#proofs">Proofs</a>
-        <a class="anchor" href="#how">How it works</a>
-        <a class="anchor" href="#next">Status</a>
-        <a class="anchor" href="#start">Early access</a>
-        <a class="nav-cta" href={REPO}><span aria-hidden="true">★</span> GitHub</a>
-      </nav>
-    </div>
-  </header>
-
+  <Header />
   <main id="main">
-    <!-- ============ Hero ============ -->
     <section class="hero">
-      <div class="container hero-inner">
-        <div>
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> <span>An opinionated <a href={HERMES}>Hermes Agent</a> distribution&nbsp;· <span class="eyebrow-tail">open source · early access</span></span></p>
-          <h1 class="hero-title display">Hermes agents that work your projects, <span class="brass nowrap-block">not just your chats.</span></h1>
-          <p class="hero-kicker">One box per agent. Linear holds the thread. Runs on the Claude, ChatGPT, SuperGrok or Nous Portal plan you already pay for, and lets you switch models as the lead changes.</p>
-          <p class="lede hero-sub">
-            Switchroom packages <a href={HERMES}>Hermes Agent</a> by Nous Research for a
-            team of specialists. Each one can pick up issues and report back where you
-            already track the work, and none of them can reach into the others. The labs'
-            own agents tie you to one lab; Switchroom lets you route each job to whichever
-            model is best at it this week.
-          </p>
-          <div class="hero-ctas">
-            <a class="btn btn-primary" href={REPO}><span aria-hidden="true">★</span> Star on GitHub</a>
-            <a class="btn btn-secondary" href="#proofs">See the proofs</a>
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <p class="label"><span class="light"></span> Open source <span class="sep">/</span> Early access</p>
+          <h1>Your own team<br/>of <em>AI agents.</em></h1>
+          <p class="lead">Run specialised Hermes agents on your own hardware. Talk to them in Slack or Telegram and track their work in Linear.</p>
+          <div class="actions">
+            <a href="#start" class="btn primary">Get started <Icon name="arrow"/></a>
+            <a href="#proofs" class="btn secondary"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.6"/><path d="M10 8.5 15.5 12 10 15.5Z" stroke-linejoin="round" fill="currentColor"/></svg>See examples</a>
           </div>
-          <p class="hero-note">Claude leads today, not forever · ChatGPT, SuperGrok and Nous Portal too · coding plans and OpenRouter opt-in</p>
         </div>
-        <div class="hero-stage">
-          <StorylineHero />
-          <p class="hero-demo-cap">
-            Chat is standard Hermes: Telegram on the run, Slack or Hermes Desktop at your
-            desk, and Linear keeps you from losing the thread as you jump between issues,
-            projects and agents.
-          </p>
+        <div class="instrument">
+          <div class="device">
+            <img fetchpriority="high" src="/brand/switchboard-760.webp" srcset="/brand/switchboard-760.webp 760w, /brand/switchboard-1440.webp 1440w" sizes="(max-width: 760px) 95vw, (max-width: 1440px) 48vw, 700px" width="1440" height="1080" alt="A brass switchboard with red patch cables forming the Switchroom S." />
+            {examples.map(ex => (
+              <a class="key" href="#proofs" data-key={ex.icon} aria-label={ex.role+' example'} title={ex.role+' example'}><Icon name={ex.icon}/></a>
+            ))}
+          </div>
+          <div class="guide" aria-hidden="true">Try the keys
+            <svg viewBox="0 0 75 39" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 29 Q54 48 68 3m-12 8 12-8 3 13"/></svg>
+          </div>
         </div>
       </div>
     </section>
-
-    <!-- ============ Four proofs ============ -->
-    <section class="section alt" id="proofs">
-      <div class="container">
-        <div class="section-head">
-          <p class="kicker">Four proofs</p>
-          <h2 class="section-title">Less chatbot, more colleague with a ticket.</h2>
-          <p class="lede">
-            Each claim below traces to the <a href={REPO}>public repo</a>. Mockups are
-            illustrative, with made-up workspaces, people and data.
-          </p>
-        </div>
-
-        <div class="proofs">
-          <article class="proof-row proof-wide reveal">
-            <div class="proof-copy">
-              <span class="tag">01 · linear</span>
-              <h3>Works your projects</h3>
-              <p>
-                Hand an issue to an agent in Linear and it gets an owning agent and a
-                durable task. Checkpoints land as ordinary issue comments. A follow-up
-                from any chat reaches that same task, not a fresh one.
-              </p>
-              <p>
-                Several agents can work one project, and one can take over another's issue
-                without both of them running it. You keep the assignee, the board and the
-                comment thread you already read as a dev or a PM.
-              </p>
-              <p class="proof-fine">
-                The Linear plugin is included and off in the bare image. The starter overlay
-                switches it on once the agent's Linear app credentials are present.
-                Chat-started work needs only that app; assigning from Linear also needs a
-                webhook receiver that isn't published yet.
-                <a href={blob('docs/linear-setup.md')}>Linear setup guide</a>
-              </p>
-            </div>
-            <figure class="proof-shot">
-              <LinearIssue />
-              <figcaption>Illustrative: you stay the assignee, the agent is the delegate.</figcaption>
-            </figure>
+    <div class="connections">
+      <div class="wrap">
+        <p class="label">Works with</p>
+        {services.map(([icon,name]) => <span><Mark name={icon}/>{name}</span>)}
+      </div>
+    </div>
+    <Examples/>
+    <section class="how" id="how">
+      <div class="wrap section">
+        <p class="label">02 / How it works</p>
+        <h2>Hermes agents that work your projects.</h2>
+        <p class="summary">Switchroom packages <a href={HERMES}>Hermes Agent</a> by Nous Research for a team of specialists. One container per agent. Linear holds the thread. Runs on the Claude, ChatGPT, SuperGrok or Nous Portal plan you already pay for.</p>
+        <div class="features">
+          <article>
+            <svg viewBox="0 0 240 110" aria-hidden="true">
+              {[0,1,2].map(i=><g transform={'translate('+(6+i*80)+',0)'}>
+                <rect x="0" y="16" rx="7" width="62" height="78"/>
+                <rect x="6" y="22" width="50" height="51" rx="4" fill="#343530"/>
+                <circle cx="31" cy="47" r="12"/><circle cx="31" cy="47" r="6" fill="#efbd64"/>
+                <path d="M8 83h22m4 0h4m4 0h4"/><circle cx="53" cy="83" r="2" fill="#99d5a1"/>
+              </g>)}
+            </svg>
+            <h3>Give each agent a job</h3>
+            <p>Each specialist has its own gateway, network, files, memory and credentials. Upgrade your developer while your writer keeps working.</p>
           </article>
-
-          <article class="proof-row reveal">
-            <div class="proof-copy">
-              <span class="tag">02 · own-box</span>
-              <h3>Safe to leave running</h3>
-              <p>
-                One container, gateway, volume and network per agent. No Docker socket, no
-                host network, no privileged mode. Each agent gets its own vault credentials
-                at runtime, with 1Password Connect as the planned default.
-              </p>
-              <p>
-                Agents are isolated by default: one can't see another's files, network or
-                vault. Agent-to-agent messaging is an opt-in you wire up, and a peer's text
-                arrives as untrusted input, never as permission.
-              </p>
-            </div>
-            <figure class="proof-shot">
-              <BoxesTerm />
-            </figure>
+          <article>
+            <svg viewBox="0 0 240 110" aria-hidden="true">
+              <path d="M35 30h30C100 30 90 55 120 55h78M35 80h30C100 80 90 55 120 55" stroke="#efbd64" stroke-width="3"/>
+              {[30,80].map(y=><g transform={'translate(4,'+(y-18)+')'}><rect width="44" height="36" rx="9" fill="#343530"/><path d="M10 14h24M10 22h14"/></g>)}
+              <rect x="148" y="14" width="78" height="82" rx="6" fill="#343530"/><path d="M162 30h35m-35 12h49m-49 12h42m-42 12h26"/><path d="m198 77 5 5 11-12" stroke="#efbd64" stroke-width="3"/>
+            </svg>
+            <h3>Keep one thread</h3>
+            <p>Each Linear issue has one owning agent. Checkpoints appear as comments, so you can follow up from another chat without repeating the brief.</p>
           </article>
-
-          <article class="proof-row reveal">
-            <div class="proof-copy">
-              <span class="tag">03 · your plans</span>
-              <h3>Runs on your plans</h3>
-              <p>
-                Connect Claude, ChatGPT, SuperGrok or Nous Portal, pick which one leads, and
-                route chat, coding and quick jobs to any plan you've connected. Swap the lead
-                in one line when a different lab pulls ahead. Coding plans (Kimi Code, GLM
-                Coding Plan, Alibaba Coding Plan) and OpenRouter are one line each to add;
-                OpenRouter bills per token, so it is never a fallback.
-              </p>
-              <p>
-                <b>Claude means your subscription quota, not API billing.</b> Switchroom
-                drives Claude through your Claude plan's own login, with no API key and no
-                pay-per-token fallback. The same rule applies to every plan: a plan without
-                a real login stays off, and nothing bills a plan you didn't connect.
-              </p>
-              <p class="proof-fine">
-                The fine print: Claude runs through Claude Subscription DirectSDK (Nous
-                Research's plugin, included unmodified and labelled experimental by its
-                author) and Claude ACP, which also brings your claude.ai connectors as tools.
-                Connectors are qualified for reads only so far, and every connector call uses
-                extra inference from the same plan. ChatGPT, SuperGrok and Nous Portal use
-                Hermes' own <code>openai-codex</code>, <code>xai-oauth</code> and
-                <code>nous</code> logins; a Nous login powers models only, never the Nous Tool
-                Gateway. All of it is off
-                in the bare image; the starter overlay switches a plan on only when that
-                agent's own login is present, and model roles stay <code>planned</code> until
-                a real boot proves them. Switchroom isn't made, endorsed or approved by
-                Anthropic, OpenAI, xAI or Nous Research.
-              </p>
-            </div>
-            <figure class="proof-shot proof-narrow">
-              <PlansCard />
-            </figure>
-          </article>
-
-          <article class="proof-row reveal">
-            <div class="proof-copy">
-              <span class="tag">04 · digest-pinned</span>
-              <h3>Runs like infrastructure</h3>
-              <p>
-                The image is a provenance-checked child of an exact Hermes Agent image, and
-                you run it by <code>sha256</code> digest, not a tag that moves under you.
-                Identity, compose and secret bindings stay in your private overlay repo,
-                never in the image.
-              </p>
-              <p>
-                Plugins are mounted per agent, not baked in. Leave one unmounted and it's
-                simply absent, with no baked copy to fall back to.
-              </p>
-            </div>
-            <figure class="proof-shot">
-              <VaultTerm />
-            </figure>
+          <article>
+            <svg viewBox="0 0 240 110" aria-hidden="true">
+              {[0,1,2,3].map(i=><g transform={'translate('+(19+i*60)+',0)'}><path d="M0 15v80M-9 25h-6m6 15h-6m6 15h-6m6 15h-6m6 15h-6"/><rect x="-12" y={[54,20,42,64][i]} width="24" height="24" rx="4" fill="#343530"/><path d={'M-10 '+[66,32,54,76][i]+'h20'} stroke="#efbd64" stroke-width="3"/></g>)}
+            </svg>
+            <h3>Runs on your plans</h3>
+            <p>Choose a different model for coding, chat or quick jobs. Claude leads today, not forever. Switch the main model with one line in your config.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ How it works ============ -->
-    <section class="section" id="how">
-      <div class="container">
-        <div class="section-head">
-          <p class="kicker">How it works</p>
-          <h2 class="section-title">One image. One container per agent. Nothing shared.</h2>
-          <p class="lede">
-            Out of the box, Hermes runs several profiles from one install, and upstream
-            now folds them into one shared gateway. That's a fine default for one person and the wrong blast
-            radius for a team. Switchroom keeps one container and one gateway per agent
-            on purpose, and keeps everything that identifies you out of the image.
-          </p>
-        </div>
-        <ArchDiagram />
-        <p class="arch-cap">Left: what you pull. Middle: what runs, one box per agent. Right: what stays yours.</p>
-        <div class="beats beats-text">
-          <div class="beat reveal">
-            <span class="beat-num">01</span>
-            <h3>Name your specialists</h3>
-            <p>
-              One agent per job: a chief of staff, a marketer, a coach, an ops engineer.
-              Each is a compose service with its own volume, network and workspace. Adding
-              one is adding a service.
-            </p>
-          </div>
-          <div class="beat reveal">
-            <span class="beat-num">02</span>
-            <h3>Keep you in the overlay</h3>
-            <p>
-              Your private overlay repo holds the config, the compose file and the secret
-              bindings. The public image holds none of it, and you pin it by digest, not
-              by a tag that moves under you.
-            </p>
-          </div>
-          <div class="beat reveal">
-            <span class="beat-num">03</span>
-            <h3>Turn on what each agent needs</h3>
-            <p>
-              Linear, Claude ACP, browser handoff and Kokoro voice are included and off in
-              the bare image. The starter overlay switches its defaults on per agent when
-              their credentials are present, and leaves each one off when they aren't.
-              Enabling a plugin without its policy fails closed.
-            </p>
-          </div>
-        </div>
+    <section id="next" class="wrap section status">
+      <div><p class="label">03 / Project status</p><h2>What’s ready?</h2>
+        <p>Switchroom is open source and in early access. Some integrations still need testing in real containers.</p>
+        <a class="textlink" href={blob('contracts/plugins.json')}>Check the latest status <Icon name="external"/></a>
+      </div>
+      <div class="questions">
+        <details open><summary>What can I run today?</summary>
+          <p>The <a href={OVERLAY_EXAMPLE}>starter overlay</a> includes per-agent gateways, Honcho memory, voice and a shared skill pack. You can also configure <a href={blob('docs/volume-backup.md')}>encrypted backups</a> and <a href={blob('docs/monitors.md')}>host monitors</a>.</p>
+          <p>The bare image starts with plugins off. Your private configuration controls what each agent loads. Pin the image by digest and keep credentials in your vault.</p>
+        </details>
+        <details><summary>How do I connect Linear?</summary>
+          <p>Install a Linear OAuth app for each agent to start work from chat. Assigning or mentioning an agent directly in Linear also requires a webhook receiver and public HTTPS endpoint.</p>
+          <p>The plugin is published. End-to-end validation is still in progress. <a href={blob('docs/linear-setup.md')}>Read the setup guide</a>.</p>
+        </details>
+        <details><summary>Which plans can I use?</summary>
+          <p>Claude, ChatGPT, SuperGrok and Nous Portal each use the agent’s own login. Nous Portal powers models only. The starter configuration keeps a plan off until its login is in place. Model routing is still being validated.</p>
+          <p>Claude means your subscription quota, not API billing. Switchroom uses your Claude login with no API key and no pay-per-token fallback. The DirectSDK plugin is experimental. Claude ACP connectors have only been tested for reads and use additional inference from your plan.</p>
+          <p>Coding plans (Kimi Code, GLM Coding Plan, Alibaba Coding Plan) and OpenRouter are one line each to add. OpenRouter bills per token, so it is never a fallback. <a href={blob('docs/choose-your-plans.md')}>Compare plans</a>.</p>
+        </details>
+        <details><summary>What stays on my machine?</summary>
+          <p>You host each agent’s workspace and persistent state. The chat apps, model providers and tools you connect still process the data you send them. Keep deployment settings and vault references in a private repository.</p>
+        </details>
       </div>
     </section>
-
-    <!-- ============ Published / being proven / shipping next ============ -->
-    <section class="section alt" id="next">
-      <div class="container">
-        <div class="section-head">
-          <p class="kicker">Status</p>
-          <h2 class="section-title">What's in the box, and what isn't yet</h2>
-          <p class="lede">
-            Built, published and deployed are different claims. So are included and
-            switched on. Here's the honest split, with every published item linked to
-            its source.
-          </p>
+    <section id="start" class="start">
+      <div class="wrap section">
+        <p class="label">04 / Early access</p>
+        <h2>Start with one agent.</h2>
+        <p>You’ll need Linux, Docker, a private configuration repository and a model login. Setup is manual. Use the sample configuration to define your first specialist, then connect your chat app.</p>
+        <div class="actions">
+          <a class="btn primary" href={OVERLAY_EXAMPLE}>Explore the starter files <Icon name="external"/></a>
+          <a class="btn secondary" href={DOCS}>Read the docs <Icon name="external"/></a>
         </div>
-        <div class="adds status-grid">
-          <div class="adds-col">
-            <p class="adds-k">Published</p>
-            <ul>
-              <li><b><a href={tree('plugins')}>Plugins</a>, off in the bare image.</b> Linear, Claude ACP and account connectors, Claude Subscription DirectSDK (Nous Research's, experimental), browser handoff, Kokoro voice and Perplexity search.</li>
-              <li><b><a href={OVERLAY_EXAMPLE}>Starter overlay</a>.</b> Shared defaults and one file per agent, in a private repo you own.</li>
-              <li><b><a href={blob('scripts/render-overlay-config.py')}>Config renderer</a> and <a href={blob('scripts/switchroom-doctor.py')}>setup check</a>.</b> Renders each agent's config and says which defaults are on, and why any are off.</li>
-              <li><b><a href={blob('docs/rollout.md')}>Rollout runner</a>.</b> Digest-pinned images, one agent at a time, controller last, automatic rollback.</li>
-              <li><b><a href={tree('skills')}>Shared skill pack</a>.</b> Review and merge, Linear work tracking, persistent tools, coding CLIs. You mount it by hand for now.</li>
-              <li><b><a href={blob('docs/linear-setup.md')}>Linear setup guide</a>.</b> Chat-started work needs only an OAuth app per agent.</li>
-            </ul>
-          </div>
-          <div class="adds-col">
-            <p class="adds-k">Being proven</p>
-            <ul>
-              <li><b>Eight starter defaults.</b> The overlay configures them when their credentials are present: working doctrine with smart approvals, one gateway per agent, DirectSDK as the main model with no API-key fallback, Claude ACP with connectors, model roles across your Claude, ChatGPT, SuperGrok and Nous Portal plans, Linear, Kokoro voice and transcription, and Honcho memory. Perplexity search, coding plans and OpenRouter are opt-in recipes.</li>
-              <li><b>Not yet proven on a real boot.</b> Each one stays <code>planned</code> in the <a href={blob('contracts/plugins.json')}>contract</a> until a real container start proves it.</li>
-              <li><b>The rollout runner.</b> Tested against a fake Docker only, so treat its first real run as a trial.</li>
-            </ul>
-          </div>
-          <div class="adds-col brass next-col">
-            <p class="adds-k"><span class="next-badge">Shipping next</span> Not published yet</p>
-            <ul>
-              <li><b>The remaining defaults.</b> Vault secrets, coding CLIs, quota, session reset, security guidance, disk cleanup, and the skill pack mounted for you.</li>
-              <li><b>A sidecar compose.</b> Kokoro, Honcho and 1Password Connect running next to your agents.</li>
-              <li><b>The Linear webhook receiver.</b> So you can assign or @mention an agent from Linear.</li>
-              <li><b>Backups and monitors.</b> So leaving it running is the boring part.</li>
-            </ul>
-            <p class="next-note">None of this is available today. The repo will say so first when it is.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Early access ============ -->
-    <section class="section" id="start">
-      <div class="container">
-        <div class="install-grid">
-          <div class="install-copy">
-            <p class="kicker">Early access</p>
-            <h2 class="section-title">Bring a Linux box and an opinion</h2>
-            <p style="margin-top:14px">
-              Honest version: this isn't a five-minute install yet. Today Switchroom is a
-              working pattern you run from your own private overlay repo. A guided
-              quickstart is the next milestone.
-            </p>
-            <h3>What you need</h3>
-            <ul class="needs">
-              <li>A Linux box with Docker: a cheap VPS or the machine under your desk</li>
-              <li>A private git repo for your overlay</li>
-              <li>A vault (1Password Connect is the planned default)</li>
-              <li>The model plans or keys you want each agent on</li>
-              <li>A Linear workspace, if you want agents on your issues</li>
-              <li>A bot token per agent for each chat app you use</li>
-            </ul>
-            <div class="install-ctas">
-              <a class="btn btn-primary" href={REPO}><span aria-hidden="true">★</span> Star on GitHub</a>
-              <a class="btn btn-secondary" href={DOCS}>Read the docs</a>
-            </div>
-          </div>
-          <div class="term reveal">
-            <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>you@your-box</span></div>
-            <pre><code><span class="c"># get the pattern</span>
-<span class="p">$</span> git clone \
-    {REPO}
-<span class="p">$</span> cp -r switchroom/examples/overlay-repo \
-    ~/my-switchroom
-
-<span class="c"># one service per agent;</span>
-<span class="c"># secrets at runtime, never in git</span>
-<span class="p">$</span> cd ~/my-switchroom
-<span class="p">$</span> IMG=ghcr.io/switchroom/switchroom
-<span class="p">$</span> export HERMES_FLEET_IMAGE="$IMG@sha256:&lt;digest&gt;"
-<span class="p">$</span> docker compose config</code></pre>
-          </div>
-        </div>
-        <p class="surfaces-note">Start with the <a href={OVERLAY_EXAMPLE}>example overlay</a>. Every profile in it is synthetic.</p>
+        <details class="snippet">
+          <summary>Show setup commands</summary>
+          <p>Run these commands from a clean directory. Replace the placeholder with a published SHA-256 digest before continuing with the <a href={OVERLAY_EXAMPLE}>overlay guide</a>. Keep your copy private. Run the <a href={blob('scripts/switchroom-doctor.py')}>setup check</a> after rendering your configuration.</p>
+          <pre tabindex="0" aria-label="Starter configuration commands"><code>git clone {REPO}
+cp -r switchroom/examples/overlay-repo ~/my-fleet-overlay
+IMG=ghcr.io/switchroom/switchroom
+export HERMES_FLEET_IMAGE="$IMG@sha256:&lt;digest&gt;"</code></pre>
+        </details>
       </div>
     </section>
   </main>
-
-  <!-- ============ Footer ============ -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-row">
-        <a class="brand" href="/">
-          <img src="/assets/switchroom-mark-64.png" alt="" width="30" height="30" loading="lazy" />
-          Switchroom
-        </a>
-        <nav class="footer-links" aria-label="Footer">
-          <a href={REPO}>GitHub</a>
-          <a href={DOCS}>Docs</a>
-          <a href={HERMES}>Hermes Agent</a>
-          <a href="/privacy/">Privacy Policy</a>
-          <a href="/terms/">Terms of Use</a>
-          <a href={LICENSE}>MIT License</a>
-        </nav>
-      </div>
-      <p class="footnote">
-        Switchroom is an opinionated distribution of Hermes Agent by Nous Research: one
-        container per agent, secrets from a vault, Linear for the thread, the model plans
-        you choose. Not affiliated with Nous Research or Anthropic. Self-hosted on your own
-        machine. Open source. Early access. Chat and Linear mockups on this page are
-        illustrative.
-      </p>
+  <footer class="wrap footer">
+    <div class="foot-row">
+      <a href="/" class="brand"><img src="/brand/logo-horizontal.svg" alt="Switchroom.ai" width="803" height="160" loading="lazy"/></a>
+      <nav class="footer-links" aria-label="Footer">
+        <a href={REPO}>GitHub</a>
+        <a href={HERMES}>Hermes Agent</a>
+        <a href="/brand/switchroom-brand-pack.zip" download>Brand kit</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Use</a>
+        <a href={LICENSE}>MIT License</a>
+      </nav>
     </div>
+    <small>Switchroom is an independent distribution of Hermes Agent. No affiliation with or endorsement by Nous Research, Anthropic, OpenAI or xAI.</small>
   </footer>
 </Base>

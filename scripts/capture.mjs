@@ -11,7 +11,7 @@
 
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, copyFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -70,25 +70,26 @@ try {
   }
   await ctx.close();
 
-  // --- OG image, exact 1200x630 at 1x ---
-  const ogCtx = await browser.newContext({
-    viewport: { width: 1320, height: 760 },
-    deviceScaleFactor: 1,
-    colorScheme: 'dark',
-  });
-  const ogPage = await ogCtx.newPage();
-  await ogPage.goto(`${base}/shots/`, { waitUntil: 'networkidle' });
-  await ogPage.waitForTimeout(300);
-  const box = await ogPage.locator('#og-canvas').boundingBox();
-  const clip = { x: Math.round(box.x), y: Math.round(box.y), width: 1200, height: 630 };
-  await ogPage.screenshot({
-    path: path.join(root, 'public', 'assets', 'og.png'),
-    clip,
-    fullPage: true,
-  });
-  console.log('wrote public/assets/og.png');
-  await ogPage.screenshot({ path: path.join(outDir, 'og.png'), clip, fullPage: true });
-  await ogCtx.close();
+  // Social art at native resolution
+  const social = await browser.newPage({ viewport: { width: 1700, height: 800 } });
+  await social.goto(`${base}/shots/`, { waitUntil: 'networkidle' });
+  await social.evaluate(() => document.fonts.ready);
+  for (const [id, file] of [
+    ['og-canvas', 'og-image.png'],
+    ['personal', 'linkedin-banner-personal.png'],
+    ['company', 'linkedin-cover-company.png'],
+  ]) {
+    const dest = path.join(root, 'public', 'brand', file);
+    // The gallery has fractional offsets. Round the origin to avoid an extra row.
+    const { x, y, width, height } = await social.locator('#' + id).boundingBox();
+    const clip = { x: Math.round(x), y: Math.round(y), width, height };
+    await social.screenshot({ path: dest, clip, fullPage: true });
+    if (id === 'og-canvas') {
+      copyFileSync(dest, path.join(root, 'public', 'assets', 'og.png'));
+      copyFileSync(dest, path.join(outDir, 'og.png'));
+    }
+  }
+  await social.close();
 
   // --- whole-page render checks: 390px & 1280px, dark & light ---
   for (const scheme of ['dark', 'light']) {

@@ -4,13 +4,15 @@ Landing page for Switchroom: *a team of AI agents you text, each in its own box.
 
 ## Stack
 
-[Astro](https://astro.build) static output — zero client JS, all CSS inlined into a single `index.html`. The Telegram "screenshots" on the page are hand-built HTML/CSS mockups inside device frames (see `src/components/`); swap them for real captures as they become available (`SCREENSHOTS.md` lists the wanted shots).
+[Astro](https://astro.build) static output — inline CSS, self-hosted fonts and two small scripts for the mobile menu and the switchboard keys. `src/examples.ts` supplies the fictional walkthroughs. The capture gallery at `/shots/` uses its own legacy CSS for older screenshots and produces the current social images. See [brand guidelines](docs/BRAND.md).
 
 ```bash
 npm install
 npm run dev      # local dev server
 npm run build    # → dist/
 npm run preview  # serve dist/ locally
+# Optional, with Playwright installed per scripts/capture.mjs, from a second shell
+node scripts/test-interactions.mjs http://localhost:4321
 ```
 
 ## Deploy

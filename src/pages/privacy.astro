@@ -1,21 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 
-const repo = 'https://github.com/switchroom/switchroom';
+import Header from '../components/Header.astro';
 ---
 
 <Base title="Privacy Policy · Switchroom" description="Privacy Policy for Switchroom and its connected agent services." canonical="https://switchroom.ai/privacy/">
-  <header class="nav">
-    <div class="container nav-row">
-      <a class="brand" href="/">
-        <img src="/assets/switchroom-mark-64.png" alt="" width="30" height="30" />
-        Switchroom
-      </a>
-      <nav class="nav-links" aria-label="Site">
-        <a class="nav-cta" href={repo}><span aria-hidden="true">★</span> GitHub</a>
-      </nav>
-    </div>
-  </header>
+  <Header />
 
   <main id="main" class="legal-page">
     <article class="container legal-content">

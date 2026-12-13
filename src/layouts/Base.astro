@@ -1,13 +1,15 @@
 ---
-import '../styles/global.css';
-import fraunces from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
+import '../styles/studio.css';
+import fraunces from '@fontsource-variable/fraunces/files/fraunces-latin-standard-normal.woff2?url';
+import italic from '@fontsource-variable/fraunces/files/fraunces-latin-standard-italic.woff2?url';
+import sans from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
 
 const title = Astro.props.title ??
-  'Switchroom · An opinionated Hermes Agent distribution';
+  'Switchroom · Your own team of AI agents';
 const description = Astro.props.description ??
-  'Switchroom is an opinionated Hermes Agent distribution: Hermes agents that work your projects, not just your chats. One box per agent, Linear holds the thread, runs on the Claude, ChatGPT, SuperGrok or Nous Portal plan you already pay for. Open source, self-hosted, early access.';
+  'Run your own team of Hermes agents. Start work in chat, follow it in Linear and use the Claude, ChatGPT, SuperGrok or Nous Portal plan you already pay for.';
 const canonical = Astro.props.canonical ?? 'https://switchroom.ai/';
-const ogImage = 'https://switchroom.ai/assets/og.png';
+const ogImage = 'https://switchroom.ai/brand/og-image.png';
 ---
 
 <!doctype html>
@@ -20,7 +22,12 @@ const ogImage = 'https://switchroom.ai/assets/og.png';
     <link rel="canonical" href={canonical} />
 
     <link rel="preload" href={fraunces} as="font" type="font/woff2" crossorigin />
-    <style is:inline set:html={`@font-face{font-family:'Fraunces';font-style:normal;font-display:swap;font-weight:100 900;src:url(${fraunces}) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}`}></style>
+    <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={`
+      @font-face{font-family:Fraunces;font-display:swap;font-weight:100 900;src:url(${fraunces}) format("woff2")}
+      @font-face{font-family:Fraunces;font-style:italic;font-display:swap;font-weight:100 900;src:url(${italic}) format("woff2")}
+      @font-face{font-family:DM Sans;font-display:swap;font-weight:100 1000;src:url(${sans}) format("woff2")}
+    `}></style>
 
     <link rel="icon" href="/assets/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
@@ -28,8 +35,7 @@ const ogImage = 'https://switchroom.ai/assets/og.png';
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
     <link rel="manifest" href="/assets/site.webmanifest" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1013" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF7EF" />
+    <meta name="theme-color" content="#f8f6ef" />
 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

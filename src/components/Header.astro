@@ -1,0 +1,43 @@
+---
+import { REPO, DOCS } from '../site';
+import Mark from './Mark.astro';
+import Icon from './Icon.astro';
+const prefix = Astro.url.pathname === '/' ? '' : '/';
+const links = [
+  ['Examples', prefix+'#proofs'],
+  ['How it works', prefix+'#how'],
+  ['Status', prefix+'#next'],
+  ['Docs', DOCS],
+];
+---
+<header class="site-header">
+  <div class="wrap top">
+    <a href="/" class="brand"><img src="/brand/logo-horizontal.svg" width="803" height="160" alt="Switchroom.ai" /></a>
+    <nav aria-label="Main">
+      {links.map(([name, href]) => <a href={href}>{name}{href===DOCS && <Icon name="external"/>}</a>)}
+    </nav>
+    <a class="btn github" href={REPO}><Mark name="Github"/> GitHub <Icon name="external"/></a>
+    <details class="mobile">
+      <summary aria-label="Menu"><Icon name="menu"/></summary>
+      <nav aria-label="Mobile">
+        {links.map(([name, href]) => <a href={href}>{name}{href===DOCS && <Icon name="external"/>}</a>)}
+        <a href={prefix+'#start'}>Get started</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('details.mobile')!;
+  document.addEventListener('click', event => {
+    if (!(event.target as Element).closest('.mobile summary')) menu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+  menu.addEventListener('focusout', event => {
+    if (!menu.contains(event.relatedTarget as Node)) menu.open = false;
+  });
+</script>
